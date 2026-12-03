@@ -107,6 +107,10 @@ $r->get('/v1/spaces/{id}/activity', 'SpaceDataController@activity');
 $r->get('/v1/rates', 'RatesController@index');
 $r->post('/v1/ai/receipt', 'AiController@receipt');
 $r->post('/v1/ai/ask', 'AiController@ask');
+// pro (server-driven rules, grants) + referral reward
+$r->post('/v1/pro/state', 'ProController@state');
+$r->post('/v1/referrals/claim', 'ProController@claim');
+
 $r->get('/v1/admin/stats', 'AdminController@stats');
 $r->post('/v1/admin/migrate', 'AdminController@migrate');
 $r->get('/v1/admin/migrate', 'AdminController@migrate');

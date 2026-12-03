@@ -8,6 +8,7 @@
  *  /admin-tech/apps            apps seen in notifications (auto), rename
  *  /admin-tech/spaces          shared spaces
  *  /admin-tech/ai              AI usage
+ *  /admin-tech/pro             Pro rules (JSON), Pro grants, referral stats
  *  /admin-tech/account         change password
  *  /admin-tech/setup           one-time: create the first admin (needs the server admin token)
  *  /admin-tech/login|logout
@@ -76,6 +77,11 @@ class Panel
         if ($p === '/apps') { $this->apps($m); return; }
         if ($p === '/spaces') { $this->spaces(); return; }
         if ($p === '/ai') { $this->ai(); return; }
+        if ($p === '/pro') {
+            $page = new ProPage($this->db, function (string $x): string { return $this->e($x); }, $this->csrf());
+            $this->page('Pro', $page->render($m));
+            return;
+        }
         if ($p === '/account') { $this->account($m); return; }
         http_response_code(404);
         $this->page('Not found', '<p>Page not found.</p>');
@@ -739,7 +745,7 @@ class Panel
         header('Content-Type: text/html; charset=utf-8');
         $links = '';
         if ($nav) {
-            foreach (['' => 'Overview', '/users' => 'Users', '/purchases' => 'Purchases', '/apps' => 'Apps', '/spaces' => 'Spaces', '/ai' => 'AI usage', '/account' => 'Account'] as $k => $v) {
+            foreach (['' => 'Overview', '/users' => 'Users', '/purchases' => 'Purchases', '/apps' => 'Apps', '/spaces' => 'Spaces', '/ai' => 'AI usage', '/pro' => 'Pro & referrals', '/account' => 'Account'] as $k => $v) {
                 $on = ($this->path === ($k ?: '/')) || ($k !== '' && strpos($this->path, $k) === 0);
                 $links .= '<a' . ($on ? ' class="on"' : '') . ' href="' . self::BASE . $k . '">' . $v . '</a>';
             }
