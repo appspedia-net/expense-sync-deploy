@@ -774,7 +774,7 @@ label{display:block;margin:10px 0;font-weight:600}label input{display:block;widt
 .auth{max-width:380px;margin:9vh auto;background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}.auth button{width:100%;margin-top:8px}
 .err{background:#FDE8E8;color:#B42318;padding:10px 12px;border-radius:10px;margin-bottom:10px}.ok{background:#D9F1E6;color:var(--g);padding:10px 12px;border-radius:10px;margin-bottom:10px}
 pre{white-space:pre-wrap;font-size:12px}
-</style></head><body>' . ($nav ? '<nav><b>Expense Manager · Admin</b>' . $links . '</nav>' : '') . '<main>' . $body . '</main></body></html>';
+</style></head><body>' . ($nav ? '<nav><b>Expense Manager · Admin</b>' . $links . '</nav>' : '') . '<main>' . $body . '</main><script>' . @file_get_contents(__DIR__ . '/pw-eye.js') . '</script></body></html>';
         exit;
     }
 }
