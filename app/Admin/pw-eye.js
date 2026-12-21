@@ -1,5 +1,5 @@
 /*! pw-eye v1 - show/hide eye button for every password field (Appspedia). No dependencies.
- *  Include once per page: <script src="/path/pw-eye.js" defer></script>
+ *  Include once per page with a defer script tag (src = this file).
  *  Skip a field with data-no-eye. Fields added later (popups, JS forms) are picked up too. */
 (function () {
   if (window.__pwEye) return; window.__pwEye = 1;
